@@ -141,6 +141,7 @@ public final class PacketOpcodes {
     public static final int RECV_SHOP_PURCHASE_SHAMAN_ITEM_CUSTOM = 5145;
     public static final int RECV_SHOP_CUSTOMIZE_SHAMAN_ITEM = 5146;
     public static final int RECV_SHOP_PURCHASE_OUTFIT = 5147;
+    public static final int SEND_SHOP_SHAMAN_ITEMS = 5147;
     public static final int RECV_SHOP_GIFT = 5148;
     public static final int RECV_SHOP_GIFT_RESULT = 5149;
     public static final int SEND_SHOP_GIFT_RESULT = 5149;
@@ -332,6 +333,7 @@ public final class PacketOpcodes {
     public static final int SEND_MISSION_INCREASE = 36868;
     public static final int SEND_MISSION_MARK = 36869;
     public static final int SEND_ROOM_GET_CHEESE = 36870;
+    public static final int SEND_REMOVE_SHAMAN = 36871;
     public static final int SEND_SHAMAN_DONE_INVOCATION_SOUND = 36873;
     public static final int SEND_LUA_PLAY_SOUND = 36874;
     public static final int SEND_CAFE_BAD_REPUTATION_SCORE = 36875;

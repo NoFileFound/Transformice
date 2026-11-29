@@ -22,8 +22,8 @@ public final class LuaSystemExit extends ZeroArgFunction {
      */
     @Override
     public LuaValue call() {
-        room.getParseLua().sendLuaMessage("Script terminated: Method system.exit called.");
-        room.getParseLua().sendRoomStopScript();
+        this.room.getParseLua().sendLuaMessage("Script terminated: Method system.exit called.");
+        this.room.getParseLua().sendRoomStopScript();
         return LuaValue.NIL;
     }
 }

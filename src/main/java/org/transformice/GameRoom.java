@@ -1475,10 +1475,13 @@ public final class GameRoom {
     /**
      * Changes the round time.
      * @param time The round time to set.
+     * @param init Should apply the remaining time in the map.
      */
-    public void setRoundTime(int time) {
+    public void setRoundTime(int time, boolean init) {
         this.changeMapTimer.schedule(this::sendChangeMap, time + 1, TimeUnit.SECONDS);
-        this.players.values().forEach(client -> client.broadcastPacket(new PacketSendRoomRoundTime((short) (time + 1))));
+        if (init) {
+            this.players.values().forEach(client -> client.broadcastPacket(new PacketSendRoomRoundTime((short) (time + 1))));
+        }
     }
 
     /**

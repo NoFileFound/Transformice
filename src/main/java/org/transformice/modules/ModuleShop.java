@@ -4,8 +4,10 @@ package org.transformice.modules;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.transformice.GamePlayer;
 import org.transformice.GameServer;
 import org.transformice.config.shop.ShopConfig;
@@ -537,8 +539,38 @@ public final class ModuleShop extends ModuleServer {
      */
     public void sendLoginShopInitialization(GamePlayer player) {
         player.broadcastPacket(new PacketSendShopTimestamp(Utils.getUnixTime()));
-        player.broadcastPacket(new PacketSendShopLoadItemSprites(this.server.getConfig().getGameConfig().getShopItemSprites()));
-        player.broadcastPacket(new PacketSendShopLoadShamanSprites(this.server.getConfig().getGameConfig().getShopShamanSprites()));
+
+        // Regular item sprites.
+        Set<Integer> shopSprites = new HashSet<>();
+        for (String part : player.getPlayerData().playerLook.split(",")) {
+            String worn = part.trim();
+            int colors = worn.indexOf('_');
+            if (colors > 0) worn = worn.substring(0, colors);
+            try {
+                int code = Integer.parseInt(worn);
+                shopSprites.add(code);
+            } catch (NumberFormatException ignored) {}
+        }
+
+        shopSprites.addAll(this.server.getConfig().getGameConfig().getShopItemSprites());
+        player.broadcastPacket(new PacketSendShopLoadItemSprites(shopSprites));
+
+        // Shaman item sprites.
+        Set<Integer> shopShamanSprites = new HashSet<>();
+        for (String part : player.getPlayerData().shamanLook.split(",")) {
+            String worn = part.trim();
+            int colors = worn.indexOf('_');
+            if (colors > 0) worn = worn.substring(0, colors);
+            try {
+                int code = Integer.parseInt(worn);
+                shopShamanSprites.add(code);
+            } catch (NumberFormatException ignored) {
+            }
+        }
+
+        shopShamanSprites.addAll(this.server.getConfig().getGameConfig().getShopShamanSprites());
+        player.broadcastPacket(new PacketSendShopLoadShamanSprites(shopShamanSprites));
+        player.broadcastPacket(new PacketSendShopShamanItems(player.getPlayerData().getShopShamanItems(), player.getPlayerData().shamanLook));
         if (!player.getIsGuest()) {
             for (GameConfig.ShopPromotion promotion : this.server.getConfig().getGameConfig().getShopPromotions()) {
                 if (promotion.getExpirationDate() > Utils.getUnixTime()) {

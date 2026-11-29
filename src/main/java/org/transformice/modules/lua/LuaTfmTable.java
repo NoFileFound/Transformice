@@ -241,7 +241,7 @@ public final class LuaTfmTable extends TwoArgFunction {
         table.get("tfm").get("exec").set("respawnPlayer", new LuaRespawnPlayer(this.room));
         table.get("tfm").get("exec").set("setAieMode", new LuaSetAieMode(this.room));
         table.get("tfm").get("exec").set("setAutoMapFlipMode", new LuaSetAutoMapFlipMode(this.room));
-        ///  TODO: tfm.exec.setGameTime ( time, init )
+        table.get("tfm").get("exec").set("setGameTime", new LuaSetGameTime(this.room));
         table.get("tfm").get("exec").set("setNameColor", new LuaSetNameColor(this.room));
         table.get("tfm").get("exec").set("setPlayerGravityScale", new LuaSetPlayerGravityScale(this.room));
         table.get("tfm").get("exec").set("setPlayerNightMode", new LuaSetPlayerNightMode(this.room));
@@ -249,7 +249,8 @@ public final class LuaTfmTable extends TwoArgFunction {
         table.get("tfm").get("exec").set("setPlayerSync", new LuaSetPlayerSync(this.room));
         table.get("tfm").get("exec").set("setRoomMaxPlayers", new LuaSetRoomMaxPlayers(this.room));
         table.get("tfm").get("exec").set("setRoomPassword", new LuaSetRoomPassword(this.room));
-        ///  TODO: tfm.exec.setShaman ( playerName, makeAShaman )
+        table.get("tfm").get("exec").set("setShaman", new LuaSetShaman(this.room));
+        table.get("tfm").get("exec").set("setShamanMode", new LuaSetShamanMode(this.room));
         table.get("tfm").get("exec").set("setVampirePlayer", new LuaSetVampirePlayer(this.room));
         table.get("tfm").get("exec").set("setUIMapName", new LuaSetMapName(this.room));
         table.get("tfm").get("exec").set("setUIShamanName", new LuaSetShamanName(this.room));
@@ -261,8 +262,8 @@ public final class LuaTfmTable extends TwoArgFunction {
         table.get("system").set("bindKeyboard", new LuaBindKeyboard(this.room));
         table.get("system").set("bindMouse", new LuaBindMouse(this.room));
         table.get("system").set("disableChatCommandDisplay", new LuaDisableChatCommandDisplay(this.room));
-        ///  TODO: system.newTimer ( callback, time, loop, arg1, arg2, arg3, arg4 )
-        ///  TODO: system.removeTimer ( timerId )
+        table.get("system").set("newTimer", new LuaNewTimer(this.room));
+        table.get("system").set("removeTimer", new LuaRemoveTimer(this.room));
         table.set("ui", new LuaTable());
         table.get("ui").set("addPopup", new LuaAddPopup(this.room));
         table.get("ui").set("addTextArea", new LuaAddTextArea(this.room));

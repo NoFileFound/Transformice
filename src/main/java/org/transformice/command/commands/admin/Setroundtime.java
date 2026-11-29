@@ -14,7 +14,7 @@ public final class Setroundtime implements CommandHandler {
     public void execute(GamePlayer player, GameServer server, List<String> args) {
         try {
             short seconds = Short.parseShort(args.getFirst());
-            player.getPlayerRoom().setRoundTime(seconds);
+            player.getPlayerRoom().setRoundTime(seconds, true);
             CommandHandler.sendServerMessage(player, String.format("Successfully set the round time to %s", seconds));
         } catch (Exception ignored) {
             CommandHandler.sendServerMessage(player, "The supplied argument isn't a valid number.");

@@ -12,22 +12,22 @@ import org.transformice.packets.PacketOpcodes;
 public final class PacketSendRoomList extends PSSendPacket {
     private final List<GameRoom> roomList;
     private final int gameModeId;
+    private final GameRoom defaultRoom;
     private final String defaultRoomName;
-    private final int defaultRoomPlayers;
-    private final byte[] gameModeList = new byte[]{1, 3, 8, 9, 2, 10, 16, 18};
+    private final byte[] gameModeList = new byte[]{1, 3, 8, 9, 2, 10, 16, 11};
 
     /**
      * Creates a new packet of SEND_ROOM_LIST.
      * @param roomList The room's list.
      * @param defaultRoomName The default's room name.
-     * @param defaultRoomPlayers The default's room players.
+     * @param defaultRoom The default's room.
      */
-    public PacketSendRoomList(int gameModeId, List<GameRoom> roomList, String defaultRoomName, int defaultRoomPlayers) {
+    public PacketSendRoomList(int gameModeId, List<GameRoom> roomList, String defaultRoomName, GameRoom defaultRoom) {
         super(PacketOpcodes.SEND_ROOM_LIST);
         this.roomList = roomList;
         this.gameModeId = gameModeId;
         this.defaultRoomName = defaultRoomName;
-        this.defaultRoomPlayers = defaultRoomPlayers;
+        this.defaultRoom = defaultRoom;
     }
 
 
@@ -67,13 +67,38 @@ public final class PacketSendRoomList extends PSSendPacket {
         }
 
         if (this.gameModeId != 18) {
-            packet.writeByte(1);
-            packet.writeUTF("INT", true);
-            packet.writeUTF("INT", true);
-            packet.writeUTF(this.defaultRoomName, true);
-            packet.writeUTF(String.valueOf(this.defaultRoomPlayers), true);
-            packet.writeUTF("", true);
-            packet.writeUTF("", true);
+            packet.writeByte(0);
+            if (this.defaultRoom == null) {
+                packet.writeUTF("INT", true);
+                packet.writeUTF("INT", true);
+                packet.writeUTF(this.defaultRoomName, true);
+                packet.writeUnsignedShort(0);
+                packet.writeUnsignedByte(0);
+                packet.writeBoolean(false);
+                packet.writeBoolean(false);
+            } else {
+                packet.writeUTF(this.defaultRoom.getRoomCommunity(), true);
+                packet.writeUTF(this.defaultRoom.getRoomCommunity(), true);
+                packet.writeUTF(this.defaultRoom.getRoomNameSuffix(), true);
+                packet.writeUnsignedShort(this.defaultRoom.getPlayers().size());
+                packet.writeUnsignedByte(this.defaultRoom.getMaximumPlayers());
+                packet.writeBoolean(this.defaultRoom.isFunCorpHighlighedRoom);
+                packet.writeBoolean(this.defaultRoom.hasAnyRoomModifications());
+                if (this.defaultRoom.hasAnyRoomModifications()) {
+                    packet.writeBoolean(this.defaultRoom.disableAllShamanSkills);
+                    packet.writeBoolean(this.defaultRoom.disablePhysicalConsumables);
+                    packet.writeBoolean(this.defaultRoom.getIsDisableAdventureMaps());
+                    packet.writeBoolean(this.defaultRoom.getIsEnableMiceCollisions());
+                    packet.writeBoolean(this.defaultRoom.getIsEnableFalLDamage());
+                    packet.writeUnsignedByte(this.defaultRoom.getRoundDuration());
+                    packet.writeInt(this.defaultRoom.getMiceWeight());
+                    packet.writeShort((short) this.defaultRoom.getMaximumPlayers());
+                    packet.writeByte(this.defaultRoom.getMapRotation().size());
+                    for (int mapId : this.defaultRoom.getMapRotation()) {
+                        packet.writeUnsignedByte(mapId);
+                    }
+                }
+            }
         }
 
         return packet;

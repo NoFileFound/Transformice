@@ -113,6 +113,13 @@ public final class ModuleEvents extends ModuleServer {
      * @param sessionId The player's session id.
      */
     public void handleEventCollectEasterEgg(GameRoom room, int sessionId) {
+        RoomEventState state = this.roomEvents.get(room);
+        if (state == null || !state.running)
+            return;
+
+        if (!this.eventConfig.getEventName().equals(EventType.EVENT_EASTER))
+            return;
+
 
     }
 
@@ -124,6 +131,10 @@ public final class ModuleEvents extends ModuleServer {
      * @param adventureAreaId The adventure's area id.
      */
     public void handleEventEnterAdventureArea(GameRoom room, int sessionId, int adventureId, int adventureAreaId) {
+        RoomEventState state = this.roomEvents.get(room);
+        if (state == null || !state.running)
+            return;
+
 
     }
 
@@ -134,6 +145,10 @@ public final class ModuleEvents extends ModuleServer {
      * @param isFacingRight Is the monster facing right.
      */
     public void handleEventMonsterTookDamage(GameRoom room, int monsterId, boolean isFacingRight) {
+        RoomEventState state = this.roomEvents.get(room);
+        if (state == null || !state.running)
+            return;
+
 
     }
 
@@ -143,6 +158,10 @@ public final class ModuleEvents extends ModuleServer {
      * @param monsterInfoList The monster's list.
      */
     public void handleEventMonsterSynchronization(GameRoom room, List<MonsterInfo> monsterInfoList) {
+        RoomEventState state = this.roomEvents.get(room);
+        if (state == null || !state.running)
+            return;
+
 
     }
 
@@ -152,6 +171,10 @@ public final class ModuleEvents extends ModuleServer {
      * @param sessionId The player's session id.
      */
     public void handleEventPlayerAttack(GameRoom room, int sessionId) {
+        RoomEventState state = this.roomEvents.get(room);
+        if (state == null || !state.running)
+            return;
+
         room.broadcastPacket(new PacketSendPlayerAttack(sessionId));
     }
 
@@ -175,6 +198,13 @@ public final class ModuleEvents extends ModuleServer {
      * @param playerSessionId The opponent's session id.
      */
     public void handleEventPlayerEmote(GameRoom room, GamePlayer player, int emoteId, int playerSessionId) {
+        RoomEventState state = this.roomEvents.get(room);
+        if (state == null || !state.running)
+            return;
+
+        if (!this.eventConfig.getEventName().equals(EventType.EVENT_HUGGING))
+            return;
+
 
     }
 
@@ -186,7 +216,12 @@ public final class ModuleEvents extends ModuleServer {
      * @param actions The player's actions.
      */
     public void handleEventPlayerPerformAction(GameRoom room, int adventureId, int actionType, List<String> actions) {
+        RoomEventState state = this.roomEvents.get(room);
+        if (state == null || !state.running)
+            return;
 
+        if (!this.eventConfig.getEventName().equals(EventType.EVENT_HUGGING))
+            return;
     }
 
     /**
@@ -195,6 +230,10 @@ public final class ModuleEvents extends ModuleServer {
      * @param player The player's instance.
      */
     public void handleEventPlayerTookDamage(GameRoom room, GamePlayer player) {
+        RoomEventState state = this.roomEvents.get(room);
+        if (state == null || !state.running)
+            return;
+
         if (this.eventConfig.getEventName() == EventType.EVENT_HALLOWEEN) {
             if (player.halloweenHealthPoints <= 0) {
                 player.sendDeath();

@@ -1,7 +1,7 @@
 package org.transformice.packets.send.shop;
 
 // Imports
-import java.util.List;
+import java.util.Set;
 import org.psframework.network.PSSendPacket;
 import org.psframework.network.PSSendPacketException;
 import org.psframework.utils.PSByteArray;
@@ -9,13 +9,13 @@ import org.transformice.network.NetByteArray;
 import org.transformice.packets.PacketOpcodes;
 
 public final class PacketSendShopLoadItemSprites extends PSSendPacket {
-    private final List<Integer> spritesList;
+    private final Set<Integer> spritesList;
 
     /**
      * Sends a new packet of SEND_SHOP_LOAD_ITEM_SPRITES.
      * @param spritesList The sprites list.
      */
-    public PacketSendShopLoadItemSprites(List<Integer> spritesList) {
+    public PacketSendShopLoadItemSprites(Set<Integer> spritesList) {
         super(PacketOpcodes.SEND_SHOP_LOAD_ITEM_SPRITES);
         this.spritesList = spritesList;
     }

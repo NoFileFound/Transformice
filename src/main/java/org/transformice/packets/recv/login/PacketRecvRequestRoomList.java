@@ -23,7 +23,6 @@ public final class PacketRecvRequestRoomList extends PSReceivePacket<GameServer,
 
         String defaultRoomName = (gameModeId == 1 ? "*1" : gameModeId == 2 ? "*bootcamp1" : gameModeId == 3 ? "*vanilla1" : gameModeId == 8 ? "*survivor1" : gameModeId == 9 ? "*racing1" : gameModeId == 11 ? "*music1" : gameModeId == 10 ? "*defilante1" : "*village1");
         GameRoom defaultRoom = gameServer.getRooms().get("INT-" + defaultRoomName);
-        int roomPlayers = (defaultRoom != null ? defaultRoom.getPlayers().size() : 0);
-        player.broadcastPacket(new PacketSendRoomList(gameModeId, gameServer.getRoomsByGameMode(gameModeId, player.getPlayerCommunity()), defaultRoomName, roomPlayers));
+        player.broadcastPacket(new PacketSendRoomList(gameModeId, gameServer.getRoomsByGameMode(gameModeId, player.getPlayerCommunity()), defaultRoomName, defaultRoom));
     }
 }
